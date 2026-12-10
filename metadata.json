@@ -1,0 +1,6 @@
+{
+  "name": "COMMERCE OS",
+  "description": "Copilote opérationnel et financier pour commerces de proximité au Cameroun (XAF) : caisse, stock CMP, créances clients, dettes fournisseurs et synchronisation hors ligne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
