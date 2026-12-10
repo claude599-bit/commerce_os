@@ -12,7 +12,6 @@ export const createBusinessSchema = z.object({
   city: z.string().trim().max(80).default('Yaoundé'),
   branchName: z.string().trim().min(2).max(120).default('Boutique Principale'),
   registerName: z.string().trim().min(2).max(120).default('Caisse 1'),
-  seedDemo: z.boolean().default(false),
 });
 
 export const createProductSchema = z.object({

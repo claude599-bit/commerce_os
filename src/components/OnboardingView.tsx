@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, ShieldCheck, Store, WifiOff } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Store, WifiOff } from 'lucide-react';
 import { authFetch, logOut, signInWithGoogle } from '../lib/firebase';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -14,13 +14,12 @@ export const OnboardingView: React.FC<Props> = ({
   userEmail,
   onBusinessCreated,
 }) => {
-  const [name, setName] = useState('Épicerie Mfoundi Express');
-  const [businessType, setBusinessType] = useState('Épicerie / Alimentation');
+  const [name, setName] = useState('');
+  const [businessType, setBusinessType] = useState('');
   const [city, setCity] = useState('Yaoundé');
-  const [phone, setPhone] = useState('+237 677 00 11 22');
+  const [phone, setPhone] = useState('');
   const [branchName, setBranchName] = useState('Boutique Principale');
-  const [registerName, setRegisterName] = useState('Caisse Comptoir');
-  const [seedDemo, setSeedDemo] = useState(true);
+  const [registerName, setRegisterName] = useState('Caisse 1');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,7 +49,6 @@ export const OnboardingView: React.FC<Props> = ({
           phone,
           branchName,
           registerName,
-          seedDemo,
         }),
       });
       if (!res.ok) {
@@ -177,6 +175,7 @@ export const OnboardingView: React.FC<Props> = ({
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
+                    placeholder="Ex : Épicerie du quartier"
                     className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                   />
                 </div>
@@ -190,6 +189,7 @@ export const OnboardingView: React.FC<Props> = ({
                       type="text"
                       value={businessType}
                       onChange={(e) => setBusinessType(e.target.value)}
+                      placeholder="Ex : Épicerie / Alimentation"
                       className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                     />
                   </div>
@@ -215,6 +215,7 @@ export const OnboardingView: React.FC<Props> = ({
                       type="text"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+237 6XX XX XX XX"
                       className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                     />
                   </div>
@@ -244,24 +245,6 @@ export const OnboardingView: React.FC<Props> = ({
                     className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
                   />
                 </div>
-
-                <label className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={seedDemo}
-                    onChange={(e) => setSeedDemo(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
-                  />
-                  <div className="text-xs text-slate-700">
-                    <span className="font-semibold text-slate-900 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-teal-700" />
-                      Charger un exemple réaliste (Yaoundé)
-                    </span>
-                    <span className="block mt-0.5 text-slate-500">
-                      Inclut 10 produits de proximité, stock initial, clients à crédit, fournisseur, caisse ouverte et ventes du jour.
-                    </span>
-                  </div>
-                </label>
 
                 <button
                   type="submit"
