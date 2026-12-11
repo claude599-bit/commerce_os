@@ -7,3 +7,11 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Public marketing pages: generated from scripts/public-pages-data.mjs at build time
+presentation.html
+fonctionnalites.html
+tarifs.html
+contact.html
+inscription.html
+connexion.html

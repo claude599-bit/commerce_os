@@ -1,0 +1,13 @@
+# COMMERCE OS — robots.txt
+# Pages publiques : indexables. API et routes sensibles : jamais indexées.
+
+User-agent: *
+Allow: /
+
+# API interne (données privées, jetons Firebase) : accès robots interdit.
+Disallow: /api/
+
+# Pages d'accès (inscription/connexion) : noindex via métadonnées,
+# également exclues du sitemap.
+
+Sitemap: https://commerce-os-vert.vercel.app/sitemap.xml

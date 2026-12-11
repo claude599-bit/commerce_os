@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Generated public marketing pages + their generator template: keep Tailwind
+   scanning them (they are gitignored, so explicit sources are required). */
+@source "../*.html";
+@source "../scripts/*.mjs";
+
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
